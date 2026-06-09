@@ -1,0 +1,23 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+data = pd.read_csv(r"C:\Users\srija\Downloads\Unemployment in India.csv")
+print("THE FIRST 30 DATA ARE : " ,data.head(30))
+print("INFORMATION:" , data.info())
+print("DESCRIBE:" , data.describe())
+mean=data[" Estimated Unemployment Rate (%)"].mean()
+print("AVERAGE UNEMPLOYMENT RATE :",round(mean,2))
+a=data.groupby("Region")[" Estimated Unemployment Rate (%)"].mean().sort_values(ascending=False)
+print(a.head(20))
+data[" Date"] = pd.to_datetime(data[" Date"],dayfirst=True)
+plt.figure(figsize=(10,5))
+plt.plot(data[" Date"],data[" Estimated Unemployment Rate (%)"])
+plt.title("UNEMPLOYMENT")
+plt.xlabel(" Date")
+plt.ylabel(" Estimated Unemployment Rate (%)")
+plt.xticks(rotation=45)#angle slightly change 
+plt.show()
+a.plot(kind="bar")
+plt.title("TOP  REGIONS BY UNEMPLOYMENT RATE")
+plt.xlabel("STATE")
+plt.ylabel("UNEMPLOYMENT RATE ")
+plt.show()
